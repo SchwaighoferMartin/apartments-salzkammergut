@@ -1,8 +1,7 @@
-// Buchungslink an EINER Stelle – hier austauschen, gilt für alle Seiten
-const BOOKING_URL = "https://booking.smoobu.com/9A1945665";
+// Buchungslinks stehen direkt in den Seiten (keyone, je Sprache) – hier nur neuer Tab
 // Google-Analytics-ID hier eintragen (z. B. "G-ABC123"). Leer = Analytics bleibt aus.
 const GA_ID = "";
-document.querySelectorAll(".js-book").forEach(a => { a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-book").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 // Galerie mit Großansicht
 const data = document.getElementById("gallery-data");
 if (data) {
