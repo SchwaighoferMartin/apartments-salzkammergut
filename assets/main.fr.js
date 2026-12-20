@@ -55,23 +55,27 @@ if (data) {
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
 })();
 
-// ---- BOOK_GATE: Bis 30.4.2027 laufen 4 Apartments noch über keyone. Davor Hinweis + Telefon/Mail, ab 1.5.2027 automatisch direkt zu Smoobu ----
+// ---- BOOK_GATE: Bis 30.4.2027: 4 Apartments online über keyone, alle auf Anfrage direkt (Tel/Mail); Grundlsee + Attersee nur auf Anfrage. Ab 1.5.2027 gehen die Knöpfe automatisch direkt zu Smoobu ----
 (function(){
-  const T = {"h": "Réservation en ligne dès le 1er mai 2027", "apt": "L’appartement {a} est réservable en ligne pour les séjours à partir du 1er mai 2027. Pour des dates antérieures, appelez-nous ou écrivez-nous – nous vous répondons rapidement.", "all": "L’appartement Grundlsee est réservable en ligne dès maintenant, tous les autres appartements pour les séjours à partir du 1er mai 2027. Pour des dates antérieures, appelez-nous ou écrivez-nous – nous vous répondons rapidement.", "go_apt": "Réserver en ligne dès le 1er mai", "go_all": "Vers la réservation en ligne", "call": "Appeler", "mail": "Écrire un e-mail", "subj": "Demande appartement {a}", "subj_all": "Demande Apartments Salzkammergut", "close": "Fermer"};
+  const T = {"h_apt": "Réserver l’appartement {a}", "h_all": "Réserver un appartement", "h_req": "Demande pour l’appartement {a}", "apt": "Jusqu’au 30 avril 2027, l’appartement {a} est réservable en ligne via notre partenaire keyone. Vous pouvez aussi nous contacter directement – appelez-nous ou écrivez-nous, nous vous répondons rapidement.", "all": "Jusqu’au 30 avril 2027, les appartements Gosausee, Hallstättersee, Traunsee et Wolfgangsee sont réservables en ligne via notre partenaire keyone. Vous pouvez nous contacter directement pour tous les appartements – y compris Grundlsee et Attersee. Appelez-nous ou écrivez-nous, nous vous répondons rapidement.", "req": "L’appartement {a} se réserve directement auprès de nous. Appelez-nous ou écrivez-nous – nous vous répondons rapidement.", "go": "Réserver en ligne via keyone", "ask": "Nous contacter directement :", "call": "Appeler", "mail": "Écrire un e-mail", "subj": "Demande appartement {a}", "subj_all": "Demande Apartments Salzkammergut", "close": "Fermer"};
   const UNTIL = new Date("2027-05-01T00:00:00+02:00");
   if (Date.now() >= UNTIL.getTime()) return;
   const TEL = "+436641144926", TEL_TXT = "+43 664 11 44 926", MAIL = "info@apartments-salzkammergut.at";
+  const KEYONE = "https://direct.bookingandmore.com/accommodation/707d7d43-e161-4283-8286-aa543c04a651?lang=en";
   let box;
   function open(a){
-    const apt = a.dataset.apt, isApt = a.dataset.gate === "apt";
-    const subj = encodeURIComponent(isApt ? T.subj.replace("{a}", apt) : T.subj_all);
+    const apt = a.dataset.apt, g = a.dataset.gate;
+    const h = g === "all" ? T.h_all : (g === "req" ? T.h_req : T.h_apt).replace("{a}", apt);
+    const txt = (g === "all" ? T.all : g === "req" ? T.req : T.apt).replace("{a}", apt);
+    const subj = encodeURIComponent(g === "all" ? T.subj_all : T.subj.replace("{a}", apt));
     if (!box){ box = document.createElement("div"); box.className = "gate"; box.hidden = true; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true"); document.body.appendChild(box);
       box.addEventListener("click", e => { if (e.target === box || e.target.dataset.x) close(); });
       document.addEventListener("keydown", e => { if (!box.hidden && e.key === "Escape") close(); }); }
-    box.innerHTML = '<div class="gate-card"><button type="button" class="gate-x" data-x="1" aria-label="' + T.close + '">✕</button><h2>' + T.h + '</h2><p>' + (isApt ? T.apt.replace("{a}", apt) : T.all) + '</p>'
-      + '<div class="gate-row"><a class="btn btn-book" href="tel:' + TEL + '">' + T.call + ': ' + TEL_TXT + '</a><a class="btn btn-dark" href="mailto:' + MAIL + '?subject=' + subj + '">' + T.mail + '</a></div>'
-      + '<p class="gate-go"><a href="' + a.href + '" target="_blank" rel="noopener">' + (isApt ? T.go_apt : T.go_all) + ' →</a></p></div>';
-    box.setAttribute("aria-label", T.h); box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".gate-x").focus();
+    const contact = '<div class="gate-row"><a class="btn ' + (g === "req" ? 'btn-book' : 'btn-dark') + '" href="tel:' + TEL + '">' + T.call + ': ' + TEL_TXT + '</a><a class="btn btn-dark" href="mailto:' + MAIL + '?subject=' + subj + '">' + T.mail + '</a></div>';
+    box.innerHTML = '<div class="gate-card"><button type="button" class="gate-x" data-x="1" aria-label="' + T.close + '">✕</button><h2>' + h + '</h2><p>' + txt + '</p>'
+      + (g === "req" ? contact : '<div class="gate-row"><a class="btn btn-book" href="' + KEYONE + '" target="_blank" rel="noopener">' + T.go + ' →</a></div><p class="gate-go">' + T.ask + '</p>' + contact)
+      + '</div>';
+    box.setAttribute("aria-label", h); box.hidden = false; document.body.style.overflow = "hidden"; box.querySelector(".gate-x").focus();
   }
   function close(){ box.hidden = true; document.body.style.overflow = ""; }
   document.querySelectorAll('a[data-gate]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(a); }));
