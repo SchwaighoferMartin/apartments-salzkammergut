@@ -1,3 +1,4 @@
-# Testseite – vor dem Livegang auf Allow umstellen
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.apartments-salzkammergut.at/sitemap.xml
