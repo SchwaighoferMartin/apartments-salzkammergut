@@ -343,3 +343,14 @@ section.lake-box{padding:clamp(22px,3vw,34px)!important;margin-block:8px}
 .gate-x{all:unset;cursor:pointer;position:absolute;top:10px;right:14px;font-size:1.2rem;padding:4px 8px}
 .gate-x:focus-visible{outline:2px solid var(--pink)}
 .gate .btn-dark{background:var(--ink);color:var(--bg)}
+
+/* Weltcup-Ort Gosau */
+.home .wo{display:block;font:700 .72rem/1.2 var(--font-body);color:var(--pink-ink);margin-top:2px;white-space:nowrap}
+.wo-badge{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:9px 10px;border-radius:8px;background:#b5007a;color:#fff;font:700 .95rem/1.15 var(--font-body);text-decoration:none;white-space:nowrap}
+.wo-badge svg{width:18px;height:18px;flex:none}
+@media (max-width:700px){.logo-tile:has(.wo-badge){width:190px!important}.wo-badge{font-size:.88rem;margin-top:6px}}
+@media (max-width:700px){html:not([lang^="de"]) .logo-tile:has(.wo-badge){width:240px!important}}
+html:not([lang^="de"]) .wo-badge{font-size:.82rem}
+.wc p,.wc .date,.wc .date small{color:#fff}
+.wc.wc-schmal{grid-template-columns:1fr}.wc-schmal .date{text-align:left}.wc-schmal .btn{justify-self:start}
+@media (min-width:1181px) and (max-width:1420px){html[lang^="fr"] .home .wo{display:none}}
