@@ -354,3 +354,9 @@ html:not([lang^="de"]) .wo-badge{font-size:.82rem}
 .wc p,.wc .date,.wc .date small{color:#fff}
 .wc.wc-schmal{grid-template-columns:1fr}.wc-schmal .date{text-align:left}.wc-schmal .btn{justify-self:start}
 @media (min-width:1181px) and (max-width:1420px){html[lang^="fr"] .home .wo{display:none}}
+
+/* Seite Stay near Hallstatt */
+.hs-hero{margin:0 0 30px}.hs-hero img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r)}.hs-hero figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.hs-list{margin:14px 0 0;padding-left:1.1em;display:grid;gap:9px}.hs-list li::marker{color:var(--pink-ink)}
+.hs-tab{overflow-x:auto}.hs-tab table{width:100%;border-collapse:collapse;min-width:620px}.hs-tab th,.hs-tab td{text-align:left;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}.hs-tab td:nth-child(2){white-space:nowrap;font-weight:700}.hs-tab small{display:block;color:var(--muted)}
+.hs-way{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.hs-way div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}.hs-way b,.hs-way span{display:block}.hs-way span{color:var(--ink-soft);margin-top:4px}
